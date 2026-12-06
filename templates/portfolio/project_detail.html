@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project.title }}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="header">
+    <a href="{% url 'home' %}" class="logo">Bailochan Malik</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="visit-btn logout-btn" type="submit">Logout</button></form>
+  </header>
+  <main class="detail-wrap">
+    <a class="btn" href="{% url 'home' %}#projects">← Back to projects</a>
+    <article class="detail-card">
+      <img src="{% static project.image %}" alt="{{ project.title }}">
+      <h1>{{ project.title }}</h1>
+      <p>{{ project.description }}</p>
+      <a class="btn primary" href="{{ project.github }}" target="_blank" rel="noopener">Open GitHub Repository</a>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Bailochan Malik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+  {% include 'registration/_auth_header.html' %}
+  <main class="auth-main">
+    <section class="auth-card">
+      <p class="auth-kicker">WELCOME BACK</p>
+      <h1>Login to your portfolio</h1>
+      <p class="auth-description">Sign in to access the portfolio, projects and pages.</p>
+      {% if messages %}{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}{% endif %}
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<small class="error">{{ error }}</small>{% endfor %}
+        <label for="id_password">Password</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<small class="error">{{ error }}</small>{% endfor %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn primary auth-submit" type="submit">Login</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="{% url 'register' %}">Create an account</a></p>
+    </section>
+  </main>
+</body>
+</html>

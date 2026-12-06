@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock | Bailochan Malik</title>
+  <link rel="stylesheet" href="{% static 'css/clock.css' %}">
+</head>
+<body>
+  <main class="clock-page">
+    <a class="back-link" href="{% url 'home' %}">← Back to portfolio</a>
+    <form method="post" action="{% url 'logout' %}" class="clock-logout">{% csrf_token %}<button type="submit">Logout</button></form>
+    <section class="clock-card">
+      <p class="eyebrow">TIME MANAGEMENT</p>
+      <h1>DIGITAL CLOCK</h1>
+      <div class="time-row">
+        <div id="clock" aria-live="off">00:00:00</div>
+        <span id="period">AM</span>
+      </div>
+      <p id="date"></p>
+      <div class="clock-controls">
+        <label for="clock-format">Time format</label>
+        <select id="clock-format">
+          <option value="12">12-hour</option>
+          <option value="24">24-hour</option>
+        </select>
+      </div>
+      <h3>Have a nice day!</h3>
+    </section>
+  </main>
+  <script src="{% static 'js/digital-clock.js' %}"></script>
+</body>
+</html>

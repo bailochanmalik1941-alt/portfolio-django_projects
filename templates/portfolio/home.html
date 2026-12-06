@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bailochan Malik | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="header">
+  <a href="#about" class="logo">Bailochan Malik</a>
+  <button id="menu-icon" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <nav>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="account-actions">
+    <span class="welcome-user">Hi, {{ request.user.username }}</span>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="visit-btn logout-btn" type="submit">Logout</button>
+    </form>
+    <a href="https://github.com/bailochanmalik1941-alt" class="visit-btn" target="_blank" rel="noopener">Visit GitHub</a>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="about-container">
+    <img class="profile-photo" src="{% static 'images/profile.png' %}" alt="Bailochan Malik">
+    <div class="info-box">
+      <h2>Hi, I'm</h2>
+      <h1>Bailochan</h1>
+      <span class="typing" id="typing">Data Analyst | Frontend Developer</span>
+      <p class="intro">I build useful digital experiences and data-driven projects.</p>
+      <div class="btn-group">
+        <a class="btn primary" href="https://github.com/bailochanmalik1941-alt" target="_blank" rel="noopener">View GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/bailochan-malik-1a06b7274" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/bailochanmalik1941-alt" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://instagram.com/exe_lochan" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="experience section">
+  <h2 class="section-title reveal">Experience & Skills</h2>
+  <div class="grid">
+    <article class="grid-card reveal"><i class="fa-solid fa-code"></i><span>Frontend Design</span><h3>HTML · CSS · JavaScript</h3><p>Building responsive websites and interactive interfaces.</p></article>
+    <article class="grid-card reveal"><i class="fa-solid fa-pen-ruler"></i><span>Graphic Design</span><h3>Creative Design</h3><p>Visual communication and content creation.</p></article>
+    <article class="grid-card reveal"><i class="fa-solid fa-laptop-code"></i><span>AI / ML</span><h3>Python · Scikit-learn</h3><p>Learning machine learning concepts and model development.</p></article>
+    <article class="grid-card reveal"><i class="fa-solid fa-chart-column"></i><span>Data Analytics</span><h3>Python · SQL · Excel · Power BI</h3><p>Exploring data, building reports and communicating insights.</p></article>
+  </div>
+</section>
+
+<section class="projects section" id="projects">
+  <h2 class="section-title reveal">Recent Projects</h2>
+  <div class="project-grid">
+    <article class="project-card reveal">
+      <a href="{% url 'project_detail' 'resume-analysis' %}" class="project-link">
+        <img src="{% static 'images/resume-analysis.png' %}" alt="AI Resume Analysis dashboard">
+        <h3>AI Resume Analysis</h3>
+      </a>
+      <p>An AI-powered web application concept for resume analysis and improvement suggestions.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://github.com/bailochanmalik1941-alt/ai-resume-analysier" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <a href="https://1drv.ms/u/c/76d07391de7225a3/IQD3G7P9_YSoT6S4CC0w53orAQcUtCG159qiUtBOmk-i4AQ?e=1sSIdj" target="_blank" rel="noopener" class="project-link">
+        <img src="{% static 'images/power-bi.png' %}" alt="Power BI Sales Dashboard">
+        <h3>Sales Dashboard 2026–2027</h3>
+      </a>
+      <p>Interactive Power BI sales dashboard for business performance analysis and data-driven insights.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://github.com/bailochanmalik1941-alt" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <a href="{% url 'digital_clock' %}" class="project-link">
+        <img src="{% static 'images/digital-clock.png' %}" alt="Digital Clock project">
+        <h3>Digital Clock</h3>
+      </a>
+      <p>Responsive digital clock project with a live time display, built using HTML, CSS and JavaScript.</p>
+      <div class="btn-group">
+        <a class="btn primary" href="{% url 'digital_clock' %}">View Project</a>
+        <a class="btn" href="https://github.com/bailochanmalik1941-alt/DIGITAL-clock" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="contact-box reveal">
+    <h2 class="section-title">Contact Me</h2>
+    {% if messages %}
+      {% for message in messages %}
+        <p class="notice {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+    <form method="post" class="contact-form">
+      {% csrf_token %}
+      {{ form.name }}
+      {{ form.email }}
+      {{ form.message }}
+      {% for field in form %}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      {% endfor %}
+      <button class="btn primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer><p>© {% now "Y" %} Bailochan Malik | Built with Django, HTML, CSS & JavaScript</p></footer>
+<script src="{% static 'js/portfolio.js' %}"></script>
+</body>
+</html>

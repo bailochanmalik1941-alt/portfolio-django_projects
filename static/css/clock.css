@@ -1,0 +1,15 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f3f6fb;color:#172554;font-family:Inter,Arial,sans-serif}
+.clock-page{width:min(720px,100%)}
+.back-link{display:inline-block;margin-bottom:18px;color:#2563eb;font-weight:600}
+.clock-card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:55px 25px;text-align:center;box-shadow:0 18px 50px #0f172a12}
+.eyebrow{font-size:.75rem;letter-spacing:3px;font-weight:700;color:#2563eb}
+h1{margin:12px 0 25px;font-size:clamp(1.6rem,5vw,2.5rem)}
+.time-row{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}
+#clock{font-family:Consolas,monospace;font-size:clamp(2.8rem,10vw,5.5rem);font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums}
+#period{color:#2563eb;font-weight:700;font-size:1.2rem}
+#date{margin-top:18px;color:#64748b;font-size:1rem}
+.clock-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0}
+select{padding:9px 13px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#334155}
+h3{color:#64748b;font-weight:500;font-size:1rem}
+@media(max-width:480px){.clock-card{padding:38px 12px}#clock{letter-spacing:0}}
